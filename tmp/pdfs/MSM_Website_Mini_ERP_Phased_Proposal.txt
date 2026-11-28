@@ -1,0 +1,268 @@
+--- PAGE 1 ---
+MSM Technical Services L.L.C - Website & Mini ERP Digital Transformation Proposal
+Page 1
+ MSM TECHNICAL SERVICES L.L.C
+ WEBSITE & MINI ERP
+ DIGITAL TRANSFORMATION PROPOSAL
+ Phased Implementation Plan
+PHASE 01
+CORPORATE WEBSITE & CMS
+PHASES 02-10
+MINI ERP / OPERATIONS PORTAL
+OPTIONAL
+COMMERCIAL & EXPENSE CONTROL
+FUTURE
+MOBILE APP - ONLY IF REQUIRED
+ Dubai, UAE | 2026
+
+--- PAGE 2 ---
+MSM Technical Services L.L.C - Website & Mini ERP Digital Transformation Proposal
+Page 2
+1. PROJECT OBJECTIVE
+The objective is to create one integrated digital platform for MSM Technical Services L.L.C., combining a
+professional corporate website with a secure Mini ERP / Operations Portal. The implementation will be progressive
+so that each operational workflow can be reviewed and validated before the next layer is introduced.
+A. Corporate Website - Present MSM, its services, capabilities and projects professionally and generate qualified
+enquiries.
+B. Mini ERP / Operations Portal - Digitize projects, daily reporting, manpower, progress, documents, materials,
+inspections, HSE and management reporting.
+The platform will preserve MSM's dark-blue and white identity and will be responsive for desktop, tablet and mobile
+browsers.
+IMPLEMENTATION PRINCIPLE
+Each phase will be reviewed and approved before development proceeds to the next phase. This allows
+MSM to adopt the system gradually and refine workflows based on actual operational use.
+
+--- PAGE 3 ---
+MSM Technical Services L.L.C - Website & Mini ERP Digital Transformation Proposal
+Page 3
+PHASE 01 - CORPORATE WEBSITE & CMS
+Priority: Immediate
+Establish MSM's official digital presence with a modern engineering-led website and a simple administration area.
+ Home: Hero, company introduction, core services, capabilities, selected projects, key statistics and Request a
+ Quote actions.
+ About MSM: Company overview, mission, vision, management structure, capabilities and operating approach.
+ 
+ Services: HVAC & Air Conditioning, Ventilation, Plumbing & Sanitary, Electrical Fitting & Maintenance, False
+ Ceiling & Light Partitions, Floor & Wall Tiling, Testing & Commissioning.
+ Projects: Project Name, Location, Client/Main Contractor, Scope, System, Capacity, Status and Photos.
+ 
+ HSE & Quality: Safety commitment, quality procedures, inspections, testing and commissioning.
+ 
+ Contact / RFQ: Online enquiry and quotation request form with attachment upload.
+ 
+ CMS: Authorized staff can update projects, photographs, services and selected website content.
+ 
+Phase Deliverable: Fully operational MSM corporate website, CMS administration panel and RFQ system.
+
+--- PAGE 4 ---
+MSM Technical Services L.L.C - Website & Mini ERP Digital Transformation Proposal
+Page 4
+PHASE 02 - ERP FOUNDATION: USERS & PROJECTS
+Core Platform
+Create the secure operational foundation for all later Mini ERP modules.
+ User Management: Roles and permissions for Management, Project Manager, Project Engineer, Supervisor, HSE
+ and Site Team.
+ Project Master: Project name, location, client, consultant, main contractor, contract information, dates and status.
+ 
+ Project Team: Allocate managers, engineers, supervisors, HSE staff and employees.
+ 
+ Project Workspace: Central location for documents, photos, activities and future module data.
+ 
+Phase Deliverable: Centralized Projects & Users Portal forming the base of the Mini ERP.
+
+--- PAGE 5 ---
+MSM Technical Services L.L.C - Website & Mini ERP Digital Transformation Proposal
+Page 5
+PHASE 03 - DAILY SITE REPORTING
+Site Execution
+Replace manual daily reporting with a structured, mobile-friendly digital workflow.
+ Daily Report: Project, date, manpower, activities, completed quantities, materials, equipment, inspections,
+ delays/issues, photographs, remarks and tomorrow's plan.
+ Mobile Use: Engineers and supervisors can submit reports directly from site phones or tablets.
+ 
+ Automatic PDF: Generate an official MSM Daily Site Report PDF after submission.
+ 
+ Project History: Store every report and photograph permanently against the relevant project.
+ 
+Phase Deliverable: Digital Daily Reporting System, site photo records and automatic PDF reports.
+
+--- PAGE 6 ---
+MSM Technical Services L.L.C - Website & Mini ERP Digital Transformation Proposal
+Page 6
+PHASE 04 - MANPOWER & ATTENDANCE
+Workforce Control
+Create a centralized employee and trade database linked directly to projects and attendance.
+ Employee Profile: Employee ID, name, trade/position, contact, salary/daily rate, joining date, visa, Emirates ID,
+ documents and status.
+ Project Allocation: Assign employees to projects and retain allocation history.
+ 
+ Attendance: Present, Absent, Leave, Site, Office and Overtime.
+ 
+ Reports: Employees by trade/project, daily manpower, monthly attendance and project manpower cost.
+ 
+Phase Deliverable: Employee Database, Project Allocation, Attendance and Manpower Reporting.
+
+--- PAGE 7 ---
+MSM Technical Services L.L.C - Website & Mini ERP Digital Transformation Proposal
+Page 7
+PHASE 05 - MEP PROGRESS CONTROL
+Measured Project Progress
+Track actual construction progress using planned, completed and remaining quantities by discipline and activity.
+ Disciplines: HVAC, Ventilation, Plumbing, Electrical and Other Works.
+ 
+ Activities: Ductwork, piping, insulation, FCU/AHU installation, diffusers, fans, drainage and other measurable
+ items.
+ Quantity Tracking: Planned quantity, completed quantity, remaining quantity and progress percentage.
+ 
+ Production: Daily production and cumulative progress.
+ 
+ Dashboard: Project-level and activity-level progress visibility for management.
+ 
+Phase Deliverable: Live MEP Progress Tracking and Project Progress Dashboard.
+
+--- PAGE 8 ---
+MSM Technical Services L.L.C - Website & Mini ERP Digital Transformation Proposal
+Page 8
+PHASE 06 - DOCUMENTS, DRAWINGS & INSPECTIONS
+Controlled Technical Documentation
+Centralize project documents, revision history and inspection workflows.
+ Document Register: Drawings, Shop Drawings, Material Submittals, Method Statements, Technical Submittals,
+ Test Reports and other project documents.
+ Revision Control: Reference, revision, date, status, attachment and remarks.
+ 
+ WIR / MIR: Separate Work Inspection Request and Material Inspection Request registers.
+ 
+ Workflow: Draft -> Submitted -> Approved / Comments / Rejected -> Resubmission -> Closed.
+ 
+ Alerts: Pending inspections, rejected inspections, overdue items and documents awaiting approval.
+ 
+Phase Deliverable: Digital Document Register, Drawing Control and WIR/MIR Inspection Tracking.
+
+--- PAGE 9 ---
+MSM Technical Services L.L.C - Website & Mini ERP Digital Transformation Proposal
+Page 9
+PHASE 07 - MATERIALS & PROCUREMENT TRACKING
+Material Workflow
+Control project material requirements from site request through procurement and delivery.
+ Workflow: Site Material Request -> Review -> Approval -> Procurement -> Delivery -> Site Receipt -> Closed.
+ 
+ Request Data: Project, material, specification, quantity, required date, requester and approval.
+ 
+ Procurement Data: Supplier, PO reference, expected delivery, actual delivery and status.
+ 
+ Management View: Pending, approved, under procurement, delayed and delivered materials.
+ 
+Phase Deliverable: Material Request and Procurement Tracking System.
+
+--- PAGE 10 ---
+MSM Technical Services L.L.C - Website & Mini ERP Digital Transformation Proposal
+Page 10
+PHASE 08 - HSE & ISSUE MANAGEMENT
+Safety & Corrective Actions
+Provide a structured workflow for recording, assigning and closing safety and operational issues.
+ Record Types: Safety Observation, Incident, NCR, Site Issue and Corrective Action.
+ 
+ Details: Project, category, description, photographs, responsible person, target date, corrective action and status.
+ 
+ Follow-up: Track open, overdue and closed actions.
+ 
+ Management Visibility: Consolidated HSE and issue status across all projects.
+ 
+Phase Deliverable: HSE Observation, Incident, NCR and Corrective Action System.
+
+--- PAGE 11 ---
+MSM Technical Services L.L.C - Website & Mini ERP Digital Transformation Proposal
+Page 11
+PHASE 09 - MANAGEMENT DASHBOARD & REPORTING
+Cross-Project Management Control
+Combine information from all operational modules into management and project dashboards.
+ Company Dashboard: Active projects, overall progress, today's manpower, attendance, daily reports, pending
+ WIR/MIR, pending documents, materials, HSE issues and overdue actions.
+ Project Dashboard: Project overview, progress %, current manpower, today's activities, daily production, recent
+ photos, inspection status, material status and HSE status.
+ Reports: Export relevant management reports to PDF and Excel.
+ 
+Phase Deliverable: Central MSM Management Dashboard, Project Dashboards and Management Reports.
+
+--- PAGE 12 ---
+MSM Technical Services L.L.C - Website & Mini ERP Digital Transformation Proposal
+Page 12
+PHASE 10 - CLIENT PORTAL
+Secure Read-Only Project Access
+Provide approved clients with controlled visibility of selected project information without exposing internal
+commercial or staff information.
+ Client View: Project progress, milestones, selected site photos, recent activities, approved reports, selected
+ documents and project status.
+ Security: Each client sees only approved information for their own project.
+ 
+ Excluded: Salaries, manpower cost, supplier pricing, internal comments and internal procurement information.
+ 
+Phase Deliverable: Secure Read-Only Client Project Portal.
+
+--- PAGE 13 ---
+MSM Technical Services L.L.C - Website & Mini ERP Digital Transformation Proposal
+Page 13
+PHASE 11 - COMMERCIAL & EXPENSE CONTROL
+Optional Expansion - Subject to Separate Review
+After the operational ERP is stable, MSM may add a lightweight commercial layer. This phase should be separately
+reviewed before development.
+ Quotations / RFQs
+ 
+ Purchase Orders
+ 
+ Project Expenses and Petty Cash
+ 
+ Supplier and Subcontractor Records
+ 
+ Invoices and Payment Status
+ 
+ Project Cost Summary
+ 
+Phase Deliverable: Optional commercial and expense-control modules, only after scope approval.
+
+--- PAGE 14 ---
+MSM Technical Services L.L.C - Website & Mini ERP Digital Transformation Proposal
+Page 14
+FUTURE PHASE - MOBILE APPLICATION
+Only If Operationally Required
+A native iOS/Android application is not recommended during the initial implementation. The website and Mini ERP
+should first be fully responsive so engineers, supervisors and HSE personnel can work comfortably from phones
+and tablets. A dedicated mobile application can be reconsidered later if actual operational use demonstrates a clear
+requirement.
+Current Recommendation: Responsive web platform first; native application later only if justified.
+
+--- PAGE 15 ---
+MSM Technical Services L.L.C - Website & Mini ERP Digital Transformation Proposal
+Page 15
+OVERALL DEVELOPMENT ROADMAP
+01
+Corporate Website & CMS
+02
+Users & Projects
+03
+Daily Site Reports
+04
+Manpower & Attendance
+05
+MEP Progress Control
+06
+Documents / Drawings / WIR / MIR
+07
+Materials & Procurement
+08
+HSE & Issues
+09
+Management Dashboard
+10
+Client Portal
+11
+Commercial / Expenses - Optional
+IMPORTANT PRE-LAUNCH VALIDATION
+The supplied MSM company materials contain inconsistent establishment/commencement-year references.
+The public website should publish the establishment date only after formal confirmation by MSM
+management. Final logo artwork, brand color codes, public project photographs, client/consultant names,
+contact details and any certifications or standards intended for public display should also be confirmed
+before launch.
+NEXT PROPOSAL REVISION
+After review of this phased scope, the next commercial revision can add: timeline per phase, proposed technology
+and hosting, acceptance criteria, exclusions, cost per phase and payment schedule.
