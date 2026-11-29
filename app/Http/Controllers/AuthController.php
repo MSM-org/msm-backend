@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\LoginRequest;
+use App\Models\User;
 use App\Http\Services\Auth\LoginChallengeService;
 use App\Http\Services\Auth\LoginDecryptor;
 use Illuminate\Http\Request;
@@ -24,7 +25,7 @@ class AuthController extends Controller
 
     public function OperationLogin(LoginRequest $request)
     {
-        return $this->login($request, ['staff']);
+        return $this->login($request, User::OPERATIONS_ROLES);
     }
     public function challenge()
     {
