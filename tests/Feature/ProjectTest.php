@@ -11,18 +11,15 @@ class ProjectTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_projects_are_private_by_default_with_optional_price(): void
+    public function test_published_scope_excludes_drafts_and_deleted_projects(): void
     {
-        $project = Project::create(['name' => 'Al Barsha Building', 'slug' => 'al-barsha-building'])->refresh();
+        $project = Project::create(['name' => 'Al Barsha Building'])->refresh();
 
         $this->assertFalse($project->is_published);
-        $this->assertNull($project->price);
         $this->assertSame(0, Project::published()->count());
 
-        $project->update(['is_published' => true, 'price' => '125000.50']);
+        $project->forceFill(['is_published' => true, 'website_content' => ['title' => 'Al Barsha Building']])->save();
 
-        $this->assertSame('125000.50', $project->refresh()->price);
-        $this->assertArrayNotHasKey('price', $project->toArray());
         $this->assertSame($project->id, Project::published()->sole()->id);
 
         $project->delete();
@@ -31,7 +28,7 @@ class ProjectTest extends TestCase
 
     public function test_project_relationships_keep_galleries_ordered_and_progress_private(): void
     {
-        $project = Project::create(['name' => 'Villa', 'slug' => 'villa']);
+        $project = Project::create(['name' => 'Villa']);
         $cover = $project->profileImage()->create(['path' => 'projects/cover.jpg']);
         $project->detailImages()->create(['path' => 'projects/second.jpg', 'sort_order' => 2]);
         $first = $project->detailImages()->create(['path' => 'projects/first.jpg', 'sort_order' => 1]);
@@ -57,7 +54,7 @@ class ProjectTest extends TestCase
 
     public function test_a_project_cannot_have_multiple_profile_images(): void
     {
-        $project = Project::create(['name' => 'Warehouse', 'slug' => 'warehouse']);
+        $project = Project::create(['name' => 'Warehouse']);
         $project->profileImage()->create(['path' => 'projects/cover.jpg']);
 
         $this->expectException(QueryException::class);

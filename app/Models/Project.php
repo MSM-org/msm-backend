@@ -11,8 +11,8 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
-#[Fillable(['name', 'slug', 'project_type', 'building_configuration', 'city', 'area', 'address', 'client_name', 'main_contractor_name', 'summary', 'description', 'scope_of_work', 'status', 'is_published', 'published_at', 'is_featured', 'sort_order', 'price', 'created_by', 'updated_by'])]
-#[Hidden(['price'])]
+#[Fillable(['name', 'location', 'client_name', 'main_contractor_name', 'description', 'scope_of_work', 'status', 'start_date', 'finish_date', 'created_by', 'updated_by'])]
+#[Hidden(['website_content', 'slug', 'is_featured', 'sort_order', 'address', 'deleted_at'])]
 class Project extends Model
 {
     use SoftDeletes;
@@ -21,10 +21,10 @@ class Project extends Model
     protected function casts(): array
     {
         return [
+            'website_content' => 'array',
             'is_published' => 'boolean',
             'is_featured' => 'boolean',
             'published_at' => 'datetime',
-            'price' => 'decimal:2',
             'sort_order' => 'integer',
         ];
     }
