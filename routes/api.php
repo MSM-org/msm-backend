@@ -1,10 +1,16 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\ProjectController;
 use App\Http\Controllers\StaffController;
 use App\Http\Middleware\AuthenticateOperatingPortalCookie;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
+
+Route::controller(ProjectController::class)->prefix('projects')->group(function (): void {
+    Route::get('/', 'publishedIndex');
+    Route::get('{id}', 'publishedShow')->whereNumber('id');
+});
 
 Route::middleware('web')->group(function () {
     Route::get('auth/csrf', function (Request $request) {
@@ -22,6 +28,17 @@ Route::middleware('web')->group(function () {
     });
 
     Route::middleware(AuthenticateOperatingPortalCookie::class)->group(function () {
+        Route::controller(ProjectController::class)->prefix('operations/projects')
+            ->middleware(['cache.headers:private;no_store', 'can:view-internal-projects'])->group(function (): void {
+                Route::get('/', 'index');
+                Route::get('{project}', 'show')->whereNumber('project');
+                Route::post('/', 'store')->can('manage-project');
+                Route::patch('{project}', 'update')->whereNumber('project')->can('manage-project');
+                Route::post('{project}/finish', 'finish')->whereNumber('project')->can('manage-project');
+                Route::get('{project}/publish', 'publication')->whereNumber('project')->can('publish-project');
+                Route::post('{project}/publish', 'publish')->whereNumber('project')->can('publish-project');
+            });
+
         Route::controller(StaffController::class)->scopeBindings()->middleware('cache.headers:private;no_store')->group(function () {
             Route::get('profile', 'profile');
             Route::get('staff', 'index')->can('manage-staff-directory');
