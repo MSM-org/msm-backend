@@ -12,7 +12,8 @@ class LoginChallengeService
 
     public function challenge():array
     {
-        $publicKey=File::get(storage_path('app/private/login/public.pem'));
+        $publicKey=config('login.public_key')
+            ?? File::get(storage_path('app/private/login/public.pem'));
        $challenge = bin2hex(random_bytes(32));
        Redis::setex("login:challenge:$challenge",self::TTL,'issued');
         return [

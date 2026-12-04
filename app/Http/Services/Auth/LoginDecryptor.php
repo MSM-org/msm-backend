@@ -13,7 +13,8 @@ class LoginDecryptor
         [$header, $wrappedKey, $iv, $ciphertext, $tag] = explode('.', $jwe);
 
         $privateKey = RSA::loadPrivateKey(
-            File::get(storage_path('app/private/login/private.pem'))
+            config('login.private_key')
+                ?? File::get(storage_path('app/private/login/private.pem'))
         )
             ->withPadding(RSA::ENCRYPTION_OAEP)
             ->withHash('sha256')
