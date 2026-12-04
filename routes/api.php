@@ -51,6 +51,8 @@ Route::middleware('web')->group(function () {
                 Route::post('{report}/submit', 'submit')->can('write-site-report', 'report');
                 Route::post('{report}/approve', 'approve')->can('approve-site-reports');
                 Route::get('{report}/pdf', 'pdf')->can('view-site-report', 'report')->name('site-reports.pdf');
+            });
+
         Route::controller(RfqController::class)->prefix('operations/rfqs')->scopeBindings()
             ->middleware(['cache.headers:private;no_store', 'can:view-rfq-inbox'])->group(function (): void {
                 Route::get('/', 'index');
