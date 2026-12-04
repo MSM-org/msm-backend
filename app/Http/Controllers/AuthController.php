@@ -86,7 +86,7 @@ class AuthController extends Controller
                 (bool) config('session.secure'),
                 true,
                 false,
-                'strict'
+                config('session.same_site', 'strict')
             );
 
     }
