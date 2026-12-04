@@ -4,6 +4,8 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DailySiteReportController;
 use App\Http\Controllers\ProjectAssignmentController;
 use App\Http\Controllers\ProjectController;
+use App\Http\Controllers\RfqController;
+use App\Http\Controllers\RfqServiceController;
 use App\Http\Controllers\StaffController;
 use App\Http\Middleware\AuthenticateOperatingPortalCookie;
 use Illuminate\Http\Request;
@@ -14,7 +16,11 @@ Route::controller(ProjectController::class)->prefix('projects')->group(function 
     Route::get('{id}', 'publishedShow')->whereNumber('id');
 });
 
+Route::get('rfq-services', [RfqServiceController::class, 'publishedIndex']);
+
 Route::middleware('web')->group(function () {
+    Route::post('rfqs', [RfqController::class, 'store'])->middleware('throttle:rfq-submissions');
+
     Route::get('auth/csrf', function (Request $request) {
         return response()
             ->json(['csrf_token' => $request->session()->token()])
@@ -45,6 +51,20 @@ Route::middleware('web')->group(function () {
                 Route::post('{report}/submit', 'submit')->can('write-site-report', 'report');
                 Route::post('{report}/approve', 'approve')->can('approve-site-reports');
                 Route::get('{report}/pdf', 'pdf')->can('view-site-report', 'report')->name('site-reports.pdf');
+        Route::controller(RfqController::class)->prefix('operations/rfqs')->scopeBindings()
+            ->middleware(['cache.headers:private;no_store', 'can:view-rfq-inbox'])->group(function (): void {
+                Route::get('/', 'index');
+                Route::get('{rfq}', 'show')->whereNumber('rfq');
+                Route::patch('{rfq}', 'review')->whereNumber('rfq');
+                Route::get('{rfq}/attachments/{attachment}', 'download')
+                    ->whereNumber(['rfq', 'attachment'])->name('rfqs.attachments.download');
+            });
+
+        Route::controller(RfqServiceController::class)->prefix('operations/settings/rfq-services')
+            ->middleware(['cache.headers:private;no_store', 'can:edit-rfq-services'])->group(function (): void {
+                Route::get('/', 'index');
+                Route::post('/', 'store');
+                Route::patch('{service}', 'update');
             });
 
         Route::controller(ProjectController::class)->prefix('operations/projects')
@@ -84,9 +104,10 @@ Route::middleware('web')->group(function () {
 
         Route::get('user', function (Request $request) {
             return response()
-                ->json($request->user()->only([
-                    'id', 'name', 'user_name', 'role', 'status',
-                ]))
+                ->json([
+                    ...$request->user()->only(['id', 'name', 'user_name', 'role', 'status']),
+                    'can_edit_rfq_services' => $request->user()->can('edit-rfq-services'),
+                ])
                 ->header('Cache-Control', 'no-store');
         });
 
