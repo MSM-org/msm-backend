@@ -1,0 +1,200 @@
+--- PAGE 1 ---
+MSM TECHNICAL
+SERVICES L.L.C
+WEBSITE & DIGITAL
+OPERATIONS ROADMAP
+Corporate Website First. Operations System Next.
+A phased digital transformation proposal designed around MSM's existing
+dark-blue and white corporate identity.
+PHASE 01 / CORPORATE WEBSITE
+PHASE 02 / OPERATIONS SYSTEM
+FUTURE / MOBILE APP ONLY IF REQUIRED
+DUBAI, UAE | 2026
+
+--- PAGE 2 ---
+MSM TECHNICAL SERVICES L.L.C
+WEBSITE & OPERATIONS ROADMAP
+Dubai, UAE  |  Dark Blue + White Identity
+2
+01 PROJECT DIRECTION
+The digital project will preserve MSM's existing identity rather than introduce a new visual language. Dark blue and
+white remain the dominant colors across the website and every future operational module.
+DARK BLUE
+WHITE
+TECHNICAL BLUE
+Primary brand color for navigation, headers
+and key panels.
+Clean content space for clarity and
+contrast.
+Secondary accent for links, icons and
+functional highlights.
+Business Foundation
+The supplied company profile presents MSM as a Dubai technical-services contractor covering HVAC and ventilation
+installation and maintenance, plumbing and sanitary installation, electrical fitting/fixture repair and maintenance, and
+related technical works.
+The same profile shows a project-oriented organization with management, project engineering, supervision, HSE,
+drafting and technical manpower. The platform is therefore designed around real project execution.
+ ONE BRAND. ONE WEBSITE. ONE OPERATIONS PLATFORM.
+
+--- PAGE 3 ---
+MSM TECHNICAL SERVICES L.L.C
+WEBSITE & OPERATIONS ROADMAP
+Dubai, UAE  |  Dark Blue + White Identity
+3
+02 IMPLEMENTATION ROADMAP
+Implementation will be gradual. The immediate priority is the public website. The internal operations platform begins
+only after the website is completed and approved. A native mobile application is intentionally postponed.
+PHASE 01
+CORPORATE WEBSITE
+Immediate Priority
+Design, develop and launch MSM's official website with a strong MEP / technical-services identity, project
+portfolio, service pages, lead generation and manageable content.
+PHASE 02
+OPERATIONS SYSTEM
+After Website Completion
+Build the internal operational platform progressively, starting with projects and users, then adding daily
+reports, manpower, progress, documents, materials, inspections, HSE and dashboards.
+FUTURE
+MOBILE APPLICATION
+Not Required Now
+The website and operations portal will be mobile-responsive. A dedicated app can be reconsidered after
+18-24 months, or later, only if actual operations demonstrate a need.
+
+--- PAGE 4 ---
+MSM TECHNICAL SERVICES L.L.C
+WEBSITE & OPERATIONS ROADMAP
+Dubai, UAE  |  Dark Blue + White Identity
+4
+03 PHASE 01 - CORPORATE WEBSITE
+Phase 01 is the complete focus of the initial development cycle. The website should position MSM as a capable
+technical-services contractor and convert visitors into qualified enquiries.
+Recommended Website Structure
+PAGE
+PURPOSE
+Home
+Hero, service overview, capabilities, featured projects, key statistics, trust signals and Request a Quote
+/ Contact actions.
+About MSM
+Company overview, vision, mission, management structure, capabilities and operating approach.
+Services
+HVAC & ventilation, plumbing & sanitary, electrical works, technical maintenance and related licensed
+works.
+Projects
+Project portfolio with location, system type, capacity, scope, status and project photography.
+HSE & Quality
+Safety commitment, quality-control process, inspections, testing and commissioning.
+Contact / RFQ
+Contact details, enquiry form, request-for-quotation form, location and direct call/email actions.
+Content Management
+Authorized MSM staff should be able to update services, projects, photographs and selected website content through
+a simple administration area, without depending on the developer for routine updates.
+
+--- PAGE 5 ---
+MSM TECHNICAL SERVICES L.L.C
+WEBSITE & OPERATIONS ROADMAP
+Dubai, UAE  |  Dark Blue + White Identity
+5
+04 WEBSITE DESIGN CONCEPT
+The website should feel engineered, precise and premium rather than decorative. Large project imagery, disciplined
+grids, dark-blue panels, white content areas and restrained blue accents will create a recognizable MSM digital
+identity.
+HERO
+Full-width MEP/project image, strong headline, concise value proposition and primary enquiry CTA.
+SERVICES
+Technical service cards with clear icons, concise descriptions and detailed service pages.
+PROJECTS
+Large visual cards showing project location, scope, system and capacity where available.
+TRUST
+Capabilities, technical team, safety/quality commitment and selected operating facts.
+RFQ
+Persistent Request a Quote and Contact actions without cluttering the interface.
+MOBILE
+Responsive browser experience from day one; no native app is required at this stage.
+Brand Rule
+No unrelated color palette and no generic template identity. Dark blue and white remain dominant throughout the
+public website and future internal system.
+
+--- PAGE 6 ---
+MSM TECHNICAL SERVICES L.L.C
+WEBSITE & OPERATIONS ROADMAP
+Dubai, UAE  |  Dark Blue + White Identity
+6
+05 PHASE 02 - OPERATIONS SYSTEM
+Phase 02 begins only after the website is completed and approved. Modules should be delivered progressively so
+MSM can adopt and validate each workflow before the next layer is introduced.
+Recommended Module Sequence
+STEP
+MODULE
+SCOPE
+2.1
+Core Projects & Users
+Project master data, roles, permissions, project team and status.
+2.2
+Daily Site Reports
+Activities, manpower, quantities, photographs, remarks and site issues.
+2.3
+MEP Progress
+Planned vs completed quantities by HVAC, electrical and plumbing discipline.
+2.4
+Manpower
+Employee/trade records, project allocation, attendance and manpower history.
+2.5
+Documents & Inspections
+Drawings, submittals, WIR/MIR, testing, approvals and revision control.
+2.6
+Materials
+Material requests, approval workflow, procurement status and delivery tracking.
+2.7
+HSE & Issues
+Safety observations, incidents, corrective actions and issue/action tracking.
+2.8
+Management Dashboard
+Cross-project KPIs, overdue actions, manpower, progress, inspections and alerts.
+2.9
+Client View
+Secure read-only project dashboard for approved clients.
+
+--- PAGE 7 ---
+MSM TECHNICAL SERVICES L.L.C
+WEBSITE & OPERATIONS ROADMAP
+Dubai, UAE  |  Dark Blue + White Identity
+7
+06 OPERATIONS PRINCIPLES
+MANAGEMENT → PROJECT MANAGER → ENGINEER → SUPERVISOR / HSE → SITE TEAM
+Daily Reporting
+Record manpower, activities, quantities, photos and issues; management receives a consolidated project view.
+Progress Control
+Track planned, completed and remaining quantities with progress by discipline.
+Material Workflow
+Request → Review → Approval → Procurement → Delivery → Close.
+Inspection Workflow
+Draft → Submitted → Approved / Comments / Rejected → Resubmission → Close.
+Client Access
+Approved project information only. Client access is strictly read-only.
+Mobile Strategy
+The web platform must work comfortably on site phones and tablets. Native mobile development is deferred.
+
+--- PAGE 8 ---
+MSM TECHNICAL SERVICES L.L.C
+WEBSITE & OPERATIONS ROADMAP
+Dubai, UAE  |  Dark Blue + White Identity
+8
+07 DELIVERY BOUNDARIES
+Included in Phase 01
+Website strategy, UI/UX design, responsive development, service and project structure, RFQ/contact journey,
+content-management capability, SEO-ready structure, security baseline and deployment.
+Included Later in Phase 02
+Operations System modules will be separately scoped and delivered progressively after the website is completed and
+approved.
+Not Included Now
+A native iOS/Android mobile application. It is intentionally postponed and may be reconsidered in approximately 18-24
+months, or later, only if a real operational need appears.
+Content Validation Before Launch
+The supplied company profile contains inconsistent references to the company's operating/establishment year. The
+public website should publish only the date and wording formally approved by MSM management.
+WEBSITE FIRST
+OPERATIONS NEXT
+APP LATER - IF NEEDED
+MSM TECHNICAL SERVICES L.L.C
+Digital transformation should strengthen the way MSM already works: preserve the brand, present the company
+professionally, then connect project execution into one controlled operational platform.

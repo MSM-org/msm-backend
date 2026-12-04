@@ -15,11 +15,13 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // User::factory(10)->create();
+        $this->call(RfqServiceSeeder::class);
 
-        User::factory()->create([
+        User::where('user_name', 'testuser')->firstOr(fn () => User::factory()->create([
             'name' => 'Test User',
             'email' => 'test@example.com',
-        ]);
+            'user_name' => 'testuser',
+            'role' => 'admin',
+        ]));
     }
 }
