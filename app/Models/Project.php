@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\SoftDeletes;
@@ -58,6 +59,12 @@ class Project extends Model
     public function systems(): HasMany
     {
         return $this->hasMany(ProjectSystem::class);
+    }
+
+    public function assignedStaff(): BelongsToMany
+    {
+        return $this->belongsToMany(User::class, 'project_assignments')->using(ProjectAssignment::class)
+            ->withPivot('id', 'status')->select(['users.id', 'users.name', 'users.role'])->orderBy('users.name')->orderBy('users.id');
     }
 
     public function createdBy(): BelongsTo

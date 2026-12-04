@@ -17,6 +17,7 @@ class SaveProject extends FormRequest
             'name' => $this->route('project') ? ['sometimes', 'required', 'string', 'max:255'] : ['required', 'string', 'max:255'],
             'location' => ['nullable', 'string', 'max:16000'],
             'client_name' => $shortText,
+            'user_id' => $this->route('project') ? ['missing'] : ['sometimes', 'required', 'integer', 'min:1'],
             'main_contractor_name' => $shortText,
             'description' => ['nullable', 'string'],
             'scope_of_work' => ['nullable', 'string'],

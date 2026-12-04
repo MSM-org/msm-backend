@@ -41,6 +41,16 @@ class User extends Authenticatable implements JWTSubject
         return $this->hasMany(UserDocument::class);
     }
 
+    /** @return list<string> */
+    public function assignableProjectStaffRoles(): array
+    {
+        if ($this->role === 'supervisor') {
+            return array_values(array_diff(self::OPERATIONS_ROLES, ['management']));
+        }
+
+        return array_values(array_filter(self::OPERATIONS_ROLES, $this->canManageStaffRole(...)));
+    }
+
     // Users that THIS user added
     public function addedUsers(): HasMany
     {
