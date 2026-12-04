@@ -45,6 +45,186 @@ class ProjectApiTest extends TestCase
         Storage::fake('public');
     }
 
+    public function test_staff_assignments_persist_on_both_project_views_and_can_be_removed_individually(): void
+    {
+        $manager = User::factory()->create(['role' => 'management']);
+        $first = User::factory()->create(['name' => 'Amina', 'role' => 'technician']);
+        $second = User::factory()->create(['name' => 'Ziad', 'role' => 'store_keeper']);
+        $this->signIn($manager);
+        $base = '/api/operations/projects';
+        $options = $this->getJson("$base/available-staff")->assertOk()->json('data');
+        $this->assertSame([$first->id, $second->id], array_column($options, 'id'));
+        $other = $this->postJson($base, ['name' => 'Other'])->assertCreated()
+            ->assertJsonPath('data.assigned_staff', [])->json('data.id');
+        $id = $this->postJson($base, ['name' => 'Warehouse', 'user_id' => $first->id])->assertCreated()
+            ->assertJsonPath('data.assigned_staff.0.id', $first->id)->json('data.id');
+        $item = "$base/$id";
+        $this->postJson("$base/$other/assignments", ['user_id' => $first->id])->assertOk();
+        $this->signIn(User::factory()->create(['role' => 'supervisor']));
+        $this->postJson("$item/assignments", ['user_id' => $second->id])->assertOk();
+        $this->postJson("$item/assignments", ['user_id' => $second->id])->assertOk();
+        $this->assertDatabaseCount('project_assignments', 3);
+        $this->getJson("$item/available-staff")->assertOk()->assertJsonMissing(['id' => $first->id])
+            ->assertJsonMissing(['id' => $second->id]);
+        $this->signIn($first);
+        foreach ([[$item, 'data'], [$base, 'data.data.0']] as [$path, $key]) {
+            $this->getJson($path)->assertOk()->assertJsonPath("$key.id", $id)
+                ->assertJsonCount(2, "$key.assigned_staff")->assertJsonPath("$key.assigned_staff.0.name", 'Amina')
+                ->assertJsonPath("$key.assigned_staff.1.name", 'Ziad')->assertJsonMissingPath("$key.assigned_staff.0.email");
+        }
+        $this->postJson("$item/assignments", ['user_id' => $first->id])->assertForbidden();
+        $this->deleteJson("$item/assignments/$first->id")->assertForbidden();
+        $this->getJson("$item/available-staff")->assertForbidden();
+        $this->signIn($manager);
+        $this->deleteJson("$item/assignments/$first->id")->assertOk();
+        foreach ([[$item, 'data'], [$base, 'data.data.0']] as [$path, $key]) {
+            $this->getJson($path)->assertOk()->assertJsonCount(1, "$key.assigned_staff")
+                ->assertJsonPath("$key.assigned_staff.0.id", $second->id);
+        }
+        $this->getJson("$item/available-staff")->assertOk()->assertJsonFragment(['name' => 'Amina'])
+            ->assertJsonMissing(['name' => 'Ziad']);
+        $this->getJson("$base/$other")->assertOk()->assertJsonPath('data.assigned_staff.0.id', $first->id);
+    }
+
+    public function test_assignment_targets_are_validated_and_invalid_first_assignment_rolls_back_creation(): void
+    {
+        $base = '/api/operations/projects';
+        $admin = User::factory()->create(['role' => 'admin']);
+        $manager = User::factory()->create(['role' => 'management']);
+        $inactive = User::factory()->create(['role' => 'staff', 'status' => 'inactive']);
+        $project = Project::create(['name' => 'Existing']);
+        $item = "$base/$project->id";
+        $this->signIn($manager);
+        foreach ([$admin->id, $manager->id, $inactive->id, 99999, 'invalid'] as $invalid) {
+            $this->postJson($base, ['name' => 'Rejected', 'user_id' => $invalid])
+                ->assertUnprocessable()->assertJsonValidationErrors('user_id');
+            $this->postJson("$item/assignments", ['user_id' => $invalid])
+                ->assertUnprocessable()->assertJsonValidationErrors('user_id');
+        }
+        $this->assertDatabaseCount('projects', 1);
+        $this->assertDatabaseCount('project_assignments', 0);
+        $this->postJson("$base/99999/assignments", ['user_id' => $manager->id])->assertNotFound();
+        $this->deleteJson("$item/assignments/99999")->assertNotFound();
+        $this->signIn($admin);
+        $this->postJson("$item/assignments", ['user_id' => $manager->id])->assertOk();
+        $this->signIn($manager);
+        $this->deleteJson("$item/assignments/$manager->id")->assertForbidden();
+        $this->expectException(\Illuminate\Database\UniqueConstraintViolationException::class);
+        DB::table('project_assignments')->insert([
+            'user_id' => $manager->id, 'project_id' => $project->id, 'assigned_at' => today(),
+        ]);
+    }
+
+    public function test_workspace_search_filters_name_and_location_before_paginating(): void
+    {
+        $this->signIn(User::factory()->create(['role' => 'technician']));
+        $first = Project::create(['name' => 'North wing', 'location' => 'Block_1']);
+        for ($index = 1; $index <= 25; $index++) {
+            Project::create(['name' => "Site $index", 'location' => 'North']);
+        }
+        Project::create(['name' => 'South']);
+        Project::create(['name' => 'Finished', 'location' => 'North', 'status' => 'finished']);
+
+        $base = '/api/operations/projects';
+        $this->getJson("$base?status=ongoing&search=north")->assertOk()
+            ->assertJsonPath('data.total', 26)->assertJsonCount(25, 'data.data');
+        $this->getJson("$base?status=ongoing&search=north&page=2")->assertOk()
+            ->assertJsonCount(1, 'data.data')->assertJsonPath('data.data.0.id', $first->id);
+        $this->getJson("$base?status=finished&search=north")->assertOk()
+            ->assertJsonPath('data.total', 1)->assertJsonPath('data.data.0.name', 'Finished');
+        $this->getJson("$base?search=_")->assertOk()->assertJsonPath('data.total', 1);
+        $this->getJson("$base?status=other")->assertUnprocessable()->assertJsonValidationErrors('status');
+    }
+
+    public function test_daily_report_assignments_show_saved_project_information_and_assignment_dates(): void
+    {
+        $supervisor = User::factory()->create(['role' => 'supervisor']);
+        $staff = User::factory()->create(['role' => 'technician']);
+        $project = Project::create(['name' => 'Workshop', 'location' => 'Cairo', 'main_contractor_name' => 'Nile Works']);
+        $base = '/api/operations/projects';
+        $this->signIn($supervisor);
+        $this->getJson("$base/assignment-projects")->assertOk()->assertExactJson([
+            'data' => [$project->only(['id', 'name', 'location', 'main_contractor_name'])],
+            'message' => 'success',
+        ]);
+        $fields = ['user_id' => $staff->id, 'started_at' => '2026-12-01'];
+        $this->postJson("$base/$project->id/assignments", $fields + ['finished_at' => '2026-11-30'])
+            ->assertUnprocessable()->assertJsonValidationErrors('finished_at');
+        $this->postJson("$base/$project->id/assignments", $fields + ['finished_at' => '2026-12-05'])->assertOk();
+        $this->signIn($staff);
+        $this->getJson("$base/assignment-projects")->assertForbidden();
+        $this->getJson("$base/assignments")->assertOk()->assertJsonPath('data.total', 1)
+            ->assertJsonPath('data.data.0.project.location', 'Cairo')
+            ->assertJsonPath('data.data.0.project.main_contractor_name', 'Nile Works')
+            ->assertJsonPath('data.data.0.user.id', $staff->id)
+            ->assertJsonPath('data.data.0.started_at', '2026-12-01')
+            ->assertJsonPath('data.data.0.finished_at', '2026-12-05')
+            ->assertJsonMissingPath('data.data.0.user.email');
+    }
+
+    public function test_managers_can_edit_periods_and_finish_individual_assignments_across_pages(): void
+    {
+        $admin = User::factory()->create(['role' => 'admin']);
+        $staff = User::factory()->create(['role' => 'technician']);
+        $manager = User::factory()->create(['role' => 'management']);
+        $project = Project::create(['name' => 'Workshop']);
+        $base = '/api/operations/projects';
+        $this->signIn($admin);
+        foreach ([$staff, $manager] as $person) {
+            $this->postJson("$base/$project->id/assignments", ['user_id' => $person->id])->assertOk();
+        }
+        $page = $this->getJson("$base/assignments?per_page=1&page=2")->assertOk()
+            ->assertJsonPath('data.last_page', 2)->assertJsonCount(1, 'data.data')
+            ->assertJsonPath('data.data.0.user.id', $staff->id);
+        $url = "$base/assignments/".$page->json('data.data.0.id');
+        $otherId = $this->getJson("$base/assignments?per_page=1")->assertOk()->json('data.data.0.id');
+        $period = ['started_at' => '2026-10-01', 'finished_at' => null];
+        $this->signIn($staff);
+        $this->patchJson($url, $period)->assertForbidden();
+        $this->signIn(User::factory()->create(['role' => 'supervisor']));
+        $this->patchJson("$base/assignments/$otherId", $period)->assertForbidden();
+        $this->patchJson($url, $period)->assertOk()->assertJsonPath('data.started_at', '2026-10-01');
+        $this->patchJson($url, ['status' => 'closed', 'finished_at' => '2026-09-30'])
+            ->assertUnprocessable()->assertJsonValidationErrors('finished_at');
+        $finish = ['status' => 'closed', 'finished_at' => '2026-10-10'];
+        $this->patchJson($url, $finish)->assertOk()->assertJsonPath('data.status', 'closed');
+        $this->patchJson($url, $period)->assertUnprocessable()->assertJsonValidationErrors('finished_at');
+        $this->patchJson($url, ['started_at' => '2026-10-02', 'finished_at' => '2026-10-09'])->assertOk();
+        $this->patchJson($url, $finish)->assertOk()->assertJsonPath('data.finished_at', '2026-10-09');
+        $this->getJson("$base/assignments?per_page=1&page=2")->assertOk()->assertJsonPath('data.data.0.status', 'closed')
+            ->assertJsonPath('data.data.0.finished_at', '2026-10-09');
+        $this->assertDatabaseHas('project_assignments', ['id' => $otherId, 'status' => 'open']);
+        $this->assertDatabaseHas('projects', ['id' => $project->id, 'status' => 'ongoing']);
+    }
+
+    public function test_technician_assignment_pages_are_personal_and_management_can_view_each_technician(): void
+    {
+        $manager = User::factory()->create(['role' => 'management']);
+        [$first, $second, $unassigned] = User::factory()->count(3)->create(['role' => 'technician']);
+        $north = Project::create(['name' => 'North site']);
+        $south = Project::create(['name' => 'South site']);
+        $base = '/api/operations/projects';
+        $list = "$base/assignments";
+        $this->signIn($manager);
+        foreach ([[$north, $first], [$south, $second], [$south, $first]] as [$project, $person]) {
+            $this->postJson("$base/$project->id/assignments", ['user_id' => $person->id])->assertOk();
+        }
+        $this->getJson($list)->assertOk()->assertJsonPath('data.total', 3);
+        $assignment = $this->getJson("$list?user_id=$first->id")->assertOk()
+            ->assertJsonPath('data.total', 2)->json('data.data.0.id');
+        $this->patchJson("$list/$assignment", ['status' => 'closed', 'finished_at' => today()->toDateString()])->assertOk();
+        $this->signIn($first);
+        $this->getJson("$list?per_page=1&user_id=$second->id")->assertOk()
+            ->assertJsonPath('data.total', 2)->assertJsonPath('data.data.0.user.id', $first->id)
+            ->assertJsonPath('data.data.0.status', 'closed');
+        $this->getJson("$list?per_page=1&page=2")->assertOk()->assertJsonPath('data.last_page', 2)
+            ->assertJsonPath('data.data.0.user.id', $first->id)->assertJsonPath('data.data.0.status', 'open');
+        $this->signIn($second);
+        $this->getJson($list)->assertOk()->assertJsonPath('data.total', 1)->assertJsonPath('data.data.0.user.id', $second->id);
+        $this->signIn($unassigned);
+        $this->getJson("$list?user_id=$first->id")->assertOk()->assertJsonPath('data.total', 0)->assertJsonPath('data.data', []);
+    }
+
     /** @return array{title: string, cover: UploadedFile, cover_alt_text: string} */
     private function publication(): array
     {

@@ -1,6 +1,8 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\DailySiteReportController;
+use App\Http\Controllers\ProjectAssignmentController;
 use App\Http\Controllers\ProjectController;
 use App\Http\Controllers\StaffController;
 use App\Http\Middleware\AuthenticateOperatingPortalCookie;
@@ -28,6 +30,23 @@ Route::middleware('web')->group(function () {
     });
 
     Route::middleware(AuthenticateOperatingPortalCookie::class)->group(function () {
+        Route::controller(DailySiteReportController::class)->prefix('operations/site-reports')->scopeBindings()
+            ->middleware(['cache.headers:private;no_store', 'can:list-site-reports'])->group(function (): void {
+                Route::get('/', 'index');
+                Route::post('/', 'store')->can('create-site-reports');
+                Route::get('{report}', 'show')->can('view-site-report', 'report');
+                Route::get('{report}/assignment-projects', 'assignmentProjects')->can('manage-site-reports');
+                Route::get('{report}/assignment-options', 'assignmentOptions')->can('manage-site-reports');
+                Route::patch('{report}', 'update')->can('edit-site-report', 'report');
+                Route::delete('{report}', 'destroy')->can('write-site-report', 'report');
+                Route::post('{report}/files', 'upload')->can('edit-site-report', 'report');
+                Route::get('{report}/files/{file}', 'file')->can('view-site-report', 'report')->name('site-reports.files.view');
+                Route::delete('{report}/files/{file}', 'remove')->can('edit-site-report', 'report');
+                Route::post('{report}/submit', 'submit')->can('write-site-report', 'report');
+                Route::post('{report}/approve', 'approve')->can('approve-site-reports');
+                Route::get('{report}/pdf', 'pdf')->can('view-site-report', 'report')->name('site-reports.pdf');
+            });
+
         Route::controller(ProjectController::class)->prefix('operations/projects')
             ->middleware(['cache.headers:private;no_store', 'can:view-internal-projects'])->group(function (): void {
                 Route::get('/', 'index');
@@ -37,6 +56,16 @@ Route::middleware('web')->group(function () {
                 Route::post('{project}/finish', 'finish')->whereNumber('project')->can('manage-project');
                 Route::get('{project}/publish', 'publication')->whereNumber('project')->can('publish-project');
                 Route::post('{project}/publish', 'publish')->whereNumber('project')->can('publish-project');
+                Route::get('assignments', [ProjectAssignmentController::class, 'index']);
+                Route::controller(ProjectAssignmentController::class)->middleware('can:manage-project-assignments')->group(function (): void {
+                    Route::get('assignment-projects', 'projectOptions');
+                    Route::patch('assignments/{assignment}', 'update')->whereNumber('assignment');
+                    Route::delete('assignments/{assignment}', 'removeAssignment')->whereNumber('assignment');
+                    Route::get('available-staff', 'available');
+                    Route::get('{project}/available-staff', 'available')->whereNumber('project');
+                    Route::post('{project}/assignments', 'store')->whereNumber('project');
+                    Route::delete('{project}/assignments/{staff}', 'destroy')->whereNumber(['project', 'staff']);
+                });
             });
 
         Route::controller(StaffController::class)->scopeBindings()->middleware('cache.headers:private;no_store')->group(function () {

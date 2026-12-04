@@ -11,6 +11,7 @@ use App\Http\Services\Projects\WriteProjectPublicationService;
 use App\Http\Traits\ApiResponse;
 use App\Models\Project;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
 
 class ProjectController extends Controller
 {
@@ -31,9 +32,14 @@ class ProjectController extends Controller
         return $this->successResponse($this->publicProjects->detail($id));
     }
 
-    public function index(): JsonResponse
+    public function index(Request $request): JsonResponse
     {
-        return $this->successResponse($this->projects->listProjects());
+        $filters = $request->validate([
+            'status' => ['nullable', 'in:ongoing,finished'],
+            'search' => ['nullable', 'string', 'max:255'],
+        ]);
+
+        return $this->successResponse($this->projects->listProjects($filters['status'] ?? null, $filters['search'] ?? null));
     }
 
     public function show(Project $project): JsonResponse
